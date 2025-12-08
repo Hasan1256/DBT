@@ -8,7 +8,7 @@ WITH cte AS (
 
         {{get_season('started_at')}} AS season_of_year
 
-    FROM {{ source('demo', 'bike') }}
+    FROM {{ref ('stage_bike')}}
 
     -- ✅ drop the header row / invalid timestamps
     WHERE TRY_TO_TIMESTAMP(started_at) IS NOT NULL
